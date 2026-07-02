@@ -1,58 +1,115 @@
-# Welcome to your Expo app 👋
+# Pimea — Aplicación Móvil para PYMEs
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicación móvil desarrollada con React Native y Firebase para la administración comercial de pequeñas y medianas empresas del sector minorista en Costa Rica.
 
-## Get started
+Proyecto final del curso IF7102 Multimedios — Universidad de Costa Rica, Sede del Sur.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## Integrantes
 
-2. Start the app
+| Nombre | Carnet |
+|--------|--------|
+| Manuel Vargas Corrales | C28122 |
+| Katlyn Lopez Rios | C24372 |
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## ¿Qué hace la app?
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Pimea permite a propietarios y administradores de negocios pequeños digitalizar su operación diaria desde el celular. Incluye control de inventario, registro de ventas, gestión de clientes y proveedores, reportes con tipo de cambio en tiempo real y ajustes de cuenta.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## Módulos
 
-When you're ready, run:
+- **Autenticación** — Registro, inicio de sesión y recuperación de contraseña con Firebase Auth
+- **Inventario** — CRUD completo de productos con control de stock en tiempo real
+- **Ventas** — Registro de ventas con carrito de múltiples productos, método de pago y asignación de cliente
+- **Clientes** — Directorio de clientes con historial de compras por cliente
+- **Proveedores** — Registro de proveedores con categorías dinámicas basadas en el inventario
+- **Reportes** — Resumen de ventas con filtros por período y tipo de cambio en tiempo real
+- **Ajustes** — Cambio de contraseña, perfil de usuario y selector de moneda (₡, $, €)
 
-```bash
-npm run reset-project
+---
+
+## Tecnologías
+
+| Tecnología | Uso |
+|-----------|-----|
+| React Native + Expo | Framework principal de la app |
+| Expo Router | Navegación entre pantallas |
+| Firebase Firestore | Base de datos en tiempo real |
+| Firebase Authentication | Manejo de usuarios y sesiones |
+| AsyncStorage | Persistencia local de preferencias |
+| Open Exchange Rates API | Tipo de cambio USD/CRC/EUR en tiempo real |
+| MaterialCommunityIcons | Íconos de la interfaz |
+
+---
+
+## Estructura del proyecto
+
+```
+src/
+├── app/
+│   ├── (auth)/          # Login, registro y recuperar contraseña
+│   └── (tabs)/          # Módulos principales de la app
+├── components/
+│   └── ui/              # Componentes reutilizables (Button, Card, Input, etc.)
+├── context/
+│   └── MonedaContext    # Contexto global para el manejo de moneda y tipo de cambio
+└── services/            # Conexión con Firebase y la API de tipo de cambio
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-### Other setup steps
+## Componentes reutilizables
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+| Componente | Descripción |
+|-----------|-------------|
+| `Button` | Botón con variantes primary, secondary y danger |
+| `Card` | Contenedor blanco con sombra para agrupar información |
+| `Input` | Campo de texto con label y manejo de errores |
+| `FAB` | Botón flotante para agregar registros |
+| `ScreenHeader` | Header verde con título y estadísticas |
+| `EmptyState` | Mensaje cuando una lista no tiene datos |
+| `Modal` | Panel para seleccionar items de una lista |
+| `ProductoCard` | Tarjeta de producto con acciones de editar y eliminar |
+| `ResumenFila` | Fila de concepto y valor para resúmenes de ventas |
+| `SelectorBtn` | Botón de selección múltiple para opciones como método de pago |
 
-## Learn more
+---
 
-To learn more about developing your project with Expo, look at the following resources:
+## Instalación
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+# Clonar el repositorio
+git clone https://github.com/ManuelVargas033/Proyecto-Pymea.git
+cd Proyecto-Pymea
 
-## Join the community
+# Instalar dependencias
+npm install
 
-Join our community of developers creating universal apps.
+# Crear el archivo .env en la raíz con las credenciales de Firebase
+EXPO_PUBLIC_FIREBASE_API_KEY=...
+EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=...
+EXPO_PUBLIC_FIREBASE_PROJECT_ID=...
+EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=...
+EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=...
+EXPO_PUBLIC_FIREBASE_APP_ID=...
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
-# Proyecto-Pymea
-Proyecto grupal de desarrollo movil curso Multimedios 
+# Iniciar la app
+npx expo start
+```
+
+---
+
+## API utilizada
+
+**Open Exchange Rates** — `https://open.er-api.com/v6/latest/USD`
+
+Proporciona el tipo de cambio del dólar y el euro en tiempo real. Se usa en el módulo de Reportes para mostrar el equivalente en dólares o euros de las ventas, y en Ajustes para que el usuario elija en qué moneda ver los precios de toda la app.
+
+---
+
+*IF7102 Multimedios — UCR Sede del Sur — 2026*
